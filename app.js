@@ -213,6 +213,18 @@ function buildToc() {
   });
 
   toc.replaceChildren(list);
+
+  function markCurrentSession() {
+    const links = list.querySelectorAll("a");
+    const current = Array.from(links).find(link => link.hash === location.hash) || links[0];
+    links.forEach(link => {
+      if (link === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  markCurrentSession();
+  window.addEventListener("hashchange", markCurrentSession);
 }
 
 function stripCalloutType(label, type) {

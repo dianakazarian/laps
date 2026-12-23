@@ -1,0 +1,526 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Session navigation preview</title>  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet" /><style>:root {
+  color-scheme: light;
+
+  --max-w: 1000px;
+  --side-pad: clamp(16px, 4vw, 40px);
+  --flow-space: 1rem;
+  --math-space: 1rem;
+
+  --accent: #707070;
+  --accent-contrast: #ffffff;
+  --focus: #315f9f;
+  --ink: #1b1b1b;
+  --ink-faint: #606060;
+  --bg: #ffffff;
+  --box: rgba(238, 238, 238, 0.45);
+  --line: rgba(27, 27, 27, 0.18);
+  --line-soft: rgba(27, 27, 27, 0.08);
+  --shadow: rgba(0, 0, 0, 0.12);
+
+  --def-color: rgb(49, 49, 49);
+  --thm-color: rgb(26, 39, 142);
+  --lem-color: rgb(84, 0, 162);
+  --prop-color: rgb(0, 135, 54);
+  --ex-color: rgb(128, 24, 79);
+  --rmk-color: rgb(39, 130, 183);
+  --cor-color: rgb(123, 255, 0);
+
+  --def-bkgd: rgba(49, 49, 49, 0.09);
+  --thm-bkgd: rgba(26, 39, 142, 0.09);
+  --lem-bkgd: rgba(84, 0, 162, 0.09);
+  --prop-bkgd: rgba(0, 135, 54, 0.09);
+  --ex-bkgd: rgba(128, 24, 79, 0.09);
+  --rmk-bkgd: rgba(39, 130, 183, 0.09);
+  --cor-bkgd: rgba(123, 255, 0, 0.09);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --accent: #b5b5b5;
+  --accent-contrast: #111315;
+  --focus: #88bfff;
+  --ink: #c5c5c5;
+  --ink-faint: #b6b6b6;
+  --bg: #0e0f10;
+  --box: #161616;
+  --line: rgba(197, 197, 197, 0.22);
+  --line-soft: rgba(197, 197, 197, 0.1);
+  --shadow: rgba(0, 0, 0, 0.45);
+
+  --def-color: #ffffff;
+  --thm-color: #88bfff;
+  --lem-color: #d779ff;
+  --prop-color: #81fff0;
+  --ex-color: #ff8fbd;
+  --cor-color: #ff94d1;
+  --rmk-color: #96ffa2;
+
+  --def-bkgd: rgba(255, 255, 255, 0.09);
+  --thm-bkgd: rgba(136, 191, 255, 0.1);
+  --lem-bkgd: rgba(215, 121, 255, 0.1);
+  --prop-bkgd: rgba(129, 255, 240, 0.1);
+  --ex-bkgd: rgba(255, 143, 189, 0.1);
+  --cor-bkgd: rgba(255, 148, 209, 0.1);
+  --rmk-bkgd: rgba(150, 255, 162, 0.1);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "EB Garamond", serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+body {
+  min-height: 100vh;
+}
+
+button,
+summary,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Header */
+.site-header {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 3rem var(--side-pad) 1.25rem;
+}
+
+.site-head-inner {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+  align-items: center;
+}
+
+.title-block {
+  grid-column: 2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.controls {
+  justify-self: end;
+}
+
+.title-block h1 {
+  margin: 0 0 0.3rem;
+  font-size: clamp(2rem, 3vw, 2.4rem);
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+#themeToggle {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--box);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+#themeToggle:hover {
+  border-color: var(--accent);
+}
+
+/* Section links */
+#toc {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0.5rem var(--side-pad) 0;
+}
+
+#toc .toc-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 0.4rem 0 1rem;
+}
+
+#toc .toc-list a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  transition: color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#toc .toc-list a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--focus);
+  box-shadow: inset 0 -2px currentColor;
+}
+
+@media (max-width: 540px) {
+  .site-head-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    grid-row: 1;
+  }
+
+  .title-block {
+    grid-column: 1;
+  }
+
+  #toc .toc-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 120px));
+  }
+}
+
+/* Notes and vertical spacing */
+#content {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 1rem var(--side-pad) 3rem;
+}
+
+#content h1,
+#content h2,
+#content h3 {
+  margin: 2rem 0 0.8rem;
+  line-height: 1.2;
+}
+
+#content h1 {
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.9rem, 2.4vw, 2.2rem);
+}
+
+#content p,
+#content blockquote,
+#content pre {
+  margin: 0 0 var(--flow-space);
+}
+
+#content ul,
+#content ol {
+  margin: 0.5rem 0 var(--flow-space);
+  padding-inline-start: 1.5rem;
+}
+
+#content li + li {
+  margin-top: 0.35rem;
+}
+
+#content li > ul,
+#content li > ol {
+  margin-block: 0.35rem 0;
+}
+
+#content hr {
+  margin: 1.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+#content mjx-container[display="true"] {
+  max-width: 100%;
+  margin: var(--math-space) 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+#content a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+}
+
+/* Result environments */
+.callout {
+  margin: var(--flow-space) 0;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  background: var(--box);
+}
+
+.callout > .label {
+  display: block;
+  margin: 0 0 0.55rem;
+  color: var(--ink-faint);
+  font-variant: normal;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.callout .label .callout-type,
+.callout .label .callout-num,
+.callout .label .callout-title {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font-variant: normal;
+}
+
+.callout .label .callout-type {
+  text-transform: capitalize;
+}
+
+.callout .label .callout-num {
+  font-weight: 700;
+}
+
+.callout .label .callout-title {
+  font-weight: 600;
+  text-transform: none;
+  white-space: normal;
+}
+
+.callout > :last-child:not(.label) {
+  margin-bottom: 0;
+}
+
+.callout.definition {
+  border-left-color: var(--def-color);
+  background: var(--def-bkgd);
+}
+
+.callout.theorem {
+  border-left-color: var(--thm-color);
+  background: var(--thm-bkgd);
+}
+
+.callout.lemma {
+  border-left-color: var(--lem-color);
+  background: var(--lem-bkgd);
+}
+
+.callout.proposition {
+  border-left-color: var(--prop-color);
+  background: var(--prop-bkgd);
+}
+
+.callout.corollary {
+  border-left-color: var(--cor-color);
+  background: var(--cor-bkgd);
+}
+
+.callout.remark {
+  border-left-color: var(--rmk-color);
+  background: var(--rmk-bkgd);
+}
+
+.callout.example {
+  border-left-color: var(--ex-color);
+  background: var(--ex-bkgd);
+}
+
+/* Proofs and nested subproofs */
+.collapsible {
+  margin: var(--flow-space) 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--box);
+}
+
+.collapsible > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  list-style: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.collapsible > summary::-webkit-details-marker {
+  display: none;
+}
+
+.collapsible > summary::before {
+  content: "▸";
+  flex: 0 0 auto;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.collapsible[open] > summary {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.collapsible[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.collapsible > .collapsible__content {
+  padding: 0.75rem 1rem 1rem;
+}
+
+.collapsible__content > :first-child {
+  margin-top: 0;
+}
+
+.collapsible__content > :last-child {
+  margin-bottom: 0;
+}
+
+.collapsible .collapsible {
+  margin-right: 0;
+  margin-left: 1rem;
+}
+
+/* Code and supporting text */
+pre,
+code {
+  border-radius: 6px;
+  background: var(--box);
+  font-family: ui-monospace, monospace;
+}
+
+code {
+  padding: 0.08em 0.25em;
+}
+
+pre {
+  padding: 0.8rem;
+  overflow: auto;
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+}
+
+blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid var(--line);
+  color: var(--ink-faint);
+}
+
+.site-footer {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 1rem var(--side-pad);
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding-top: 2rem;
+  }
+
+  .collapsible .collapsible {
+    margin-left: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Tables */
+#content table {
+  width: 100%;
+  margin: var(--flow-space) 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+#content th,
+#content td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+#content th {
+  background: var(--box);
+  font-weight: 700;
+}
+
+#content tbody tr:nth-child(even) {
+  background: var(--line-soft);
+}
+
+/* Resource links (slides, handouts, etc.) */
+.resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem 0 var(--flow-space);
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--box);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.resource-link:hover,
+.resource-link:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.resource-link svg {
+  flex: 0 0 auto;
+}
+aside{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px;background:var(--box)}
+aside button{font:14px system-ui;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px;cursor:pointer}
+aside [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#toc .toc-list{justify-content:center;gap:4px 12px}
+#toc .toc-list a{display:grid;place-items:center;min-height:44px;font-size:1.05rem;padding:0 12px;background:none;border:0;border-radius:0;white-space:nowrap}
+#toc a:is(:hover,:focus-visible,[aria-current]){color:var(--focus);box-shadow:inset 0 -2px}
+#toc.b .toc-list a{border:1px solid var(--line);border-radius:50px;padding:0 17px}
+#toc.b .toc-list a:is(:hover,:focus-visible,[aria-current]),#toc.c .toc-list a:is(:hover,:focus-visible,[aria-current]){background:var(--ink);color:var(--bg);box-shadow:none}
+#toc.c .toc-list{gap:0;background:var(--box);width:fit-content;margin:auto;padding:4px;border-radius:10px}
+#toc.c .toc-list a{border-radius:7px}
+@media(max-width:540px){#toc .toc-list{display:grid;grid-template-columns:repeat(2,minmax(0,120px))}#toc.c .toc-list{width:auto;max-width:240px}}
+</style><aside><button aria-pressed="true">A · Underline</button><button>B · Pills</button><button>C · Segmented</button></aside>  <header class="site-header">
+    <div class="site-head-inner">
+      <div class="title-block">
+        <h1>Linear Algebra for Political Scientists</h1>
+      </div>
+      <div class="controls">
+        <button id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☀️</button>
+      </div>
+    </div>
+  </header>
+
+<nav id="toc"><div class="toc-list"><a href="#session1">Session 1</a><a href="#session2">Session 2</a><a href="#session3">Session 3</a><a href="#session4">Session 4</a></div></nav><article id="content"><h1>Session 1</h1><em></em></article><script>
+const choices=document.querySelectorAll('aside button'),links=document.querySelectorAll('#toc a');
+choices.forEach((b,i)=>b.onclick=()=>{document.querySelector('#toc').className='abc'[i];choices.forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const excerpts=["Overview: We introduce vectors and matrices as the raw material of (political science) data. We then learn how to operate the heavy machinery that transforms them.", "Overview: We introduce Gaussian elimination as the general method for solving systems of linear equations, applying it to assign weights and construct indices from real data. We then take up the broader question of whether a system is solvable at all, through rank and linear independence.", "Overview: We derive the least-squares estimator from the normal equations, then quantify its uncertainty. In short, we witness the miracle of regression.", "Overview: We ask what a matrix actually does to a vector, and find that a special few vectors (eigenvectors) only get stretched, never redirected. We then apply this fact to the variance-covariance matrix itself to distill many correlated variables down to the handful of dimensions that actually drive their variation (principal component analysis)."];
+links.forEach((a,i)=>a.onclick=e=>{e.preventDefault();links.forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','location');document.querySelector('article h1').textContent=a.textContent;document.querySelector('em').textContent=excerpts[i]});
+links[0].click();
+document.querySelector('#themeToggle').onclick=function(){let dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';this.textContent=dark?'🌙':'☀️';this.setAttribute('aria-pressed',dark);this.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}
+</script>
