@@ -17,9 +17,6 @@ const CALLOUT_TYPES = [
   "example"
 ];
 
-const storagePrefix = window.COURSE_NOTES_STORAGE_PREFIX ||
-  `course-notes:${window.location.pathname.replace(/\/index\.html$/, "/")}:`;
-
 function byId(id) {
   return document.getElementById(id);
 }
@@ -288,53 +285,7 @@ function autoNumberCallouts() {
   });
 }
 
-function safeRead(key) {
-  try {
-    return localStorage.getItem(`${storagePrefix}${key}`);
-  } catch (error) {
-    return null;
-  }
-}
-
-function safeWrite(key, value) {
-  try {
-    localStorage.setItem(`${storagePrefix}${key}`, value);
-  } catch (error) {
-    // The site still works when storage is disabled.
-  }
-}
-
-function getTheme() {
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-}
-
-function applyTheme(theme, button, persist = false) {
-  const nextTheme = theme === "dark" ? "dark" : "light";
-  document.documentElement.dataset.theme = nextTheme;
-
-  if (persist) safeWrite("theme", nextTheme);
-  if (!button) return;
-
-  const isDark = nextTheme === "dark";
-  button.textContent = isDark ? "🌙" : "☀️";
-  button.setAttribute("aria-pressed", String(isDark));
-  button.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
-  button.title = `Switch to ${isDark ? "light" : "dark"} mode`;
-}
-
-function setupTheme() {
-  const button = byId("themeToggle");
-  if (!button) return;
-
-  applyTheme(getTheme(), button);
-  button.addEventListener("click", () => {
-    applyTheme(getTheme() === "dark" ? "light" : "dark", button, true);
-  });
-}
-
 document.addEventListener("DOMContentLoaded", async () => {
-  setupTheme();
-
   try {
     configureMarkdown();
     await loadAll();

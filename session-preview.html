@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Session navigation preview</title>  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet" /><style>:root {
-  color-scheme: light;
+  color-scheme: only light;
 
   --max-w: 1000px;
   --side-pad: clamp(16px, 4vw, 40px);
@@ -32,37 +32,6 @@
   --ex-bkgd: rgba(128, 24, 79, 0.09);
   --rmk-bkgd: rgba(39, 130, 183, 0.09);
   --cor-bkgd: rgba(123, 255, 0, 0.09);
-}
-
-html[data-theme="dark"] {
-  color-scheme: dark;
-
-  --accent: #b5b5b5;
-  --accent-contrast: #111315;
-  --focus: #88bfff;
-  --ink: #c5c5c5;
-  --ink-faint: #b6b6b6;
-  --bg: #0e0f10;
-  --box: #161616;
-  --line: rgba(197, 197, 197, 0.22);
-  --line-soft: rgba(197, 197, 197, 0.1);
-  --shadow: rgba(0, 0, 0, 0.45);
-
-  --def-color: #ffffff;
-  --thm-color: #88bfff;
-  --lem-color: #d779ff;
-  --prop-color: #81fff0;
-  --ex-color: #ff8fbd;
-  --cor-color: #ff94d1;
-  --rmk-color: #96ffa2;
-
-  --def-bkgd: rgba(255, 255, 255, 0.09);
-  --thm-bkgd: rgba(136, 191, 255, 0.1);
-  --lem-bkgd: rgba(215, 121, 255, 0.1);
-  --prop-bkgd: rgba(129, 255, 240, 0.1);
-  --ex-bkgd: rgba(255, 143, 189, 0.1);
-  --cor-bkgd: rgba(255, 148, 209, 0.1);
-  --rmk-bkgd: rgba(150, 255, 162, 0.1);
 }
 
 html,
@@ -100,23 +69,9 @@ a:focus-visible {
   padding: 3rem var(--side-pad) 1.25rem;
 }
 
-.site-head-inner {
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) 3rem;
-  align-items: center;
-}
-
-.title-block {
-  grid-column: 2;
+.site-header h1 {
   text-align: center;
   text-wrap: balance;
-}
-
-.controls {
-  justify-self: end;
-}
-
-.title-block h1 {
   margin: 0 0 0.3rem;
   font-size: clamp(2rem, 3vw, 2.4rem);
   font-weight: 600;
@@ -126,22 +81,6 @@ a:focus-visible {
   margin: 0;
   color: var(--ink-faint);
   font-style: italic;
-}
-
-#themeToggle {
-  flex: 0 0 auto;
-  padding: 0.35rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--box);
-  color: var(--ink);
-  font: inherit;
-  line-height: 1.2;
-  cursor: pointer;
-}
-
-#themeToggle:hover {
-  border-color: var(--accent);
 }
 
 /* Section links */
@@ -177,18 +116,6 @@ a:focus-visible {
 }
 
 @media (max-width: 540px) {
-  .site-head-inner {
-    grid-template-columns: 1fr;
-  }
-
-  .controls {
-    grid-row: 1;
-  }
-
-  .title-block {
-    grid-column: 1;
-  }
-
   #toc .toc-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 120px));
@@ -506,14 +433,7 @@ aside [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #toc.c .toc-list a{border-radius:7px}
 @media(max-width:540px){#toc .toc-list{display:grid;grid-template-columns:repeat(2,minmax(0,120px))}#toc.c .toc-list{width:auto;max-width:240px}}
 </style><aside><button aria-pressed="true">A · Underline</button><button>B · Pills</button><button>C · Segmented</button></aside>  <header class="site-header">
-    <div class="site-head-inner">
-      <div class="title-block">
-        <h1>Linear Algebra for Political Scientists</h1>
-      </div>
-      <div class="controls">
-        <button id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☀️</button>
-      </div>
-    </div>
+    <h1>Linear Algebra for Political Scientists</h1>
   </header>
 
 <nav id="toc"><div class="toc-list"><a href="#session1">Session 1</a><a href="#session2">Session 2</a><a href="#session3">Session 3</a><a href="#session4">Session 4</a></div></nav><article id="content"><h1>Session 1</h1><em></em></article><script>
@@ -522,5 +442,4 @@ choices.forEach((b,i)=>b.onclick=()=>{document.querySelector('#toc').className='
 const excerpts=["Overview: We introduce vectors and matrices as the raw material of (political science) data. We then learn how to operate the heavy machinery that transforms them.", "Overview: We introduce Gaussian elimination as the general method for solving systems of linear equations, applying it to assign weights and construct indices from real data. We then take up the broader question of whether a system is solvable at all, through rank and linear independence.", "Overview: We derive the least-squares estimator from the normal equations, then quantify its uncertainty. In short, we witness the miracle of regression.", "Overview: We ask what a matrix actually does to a vector, and find that a special few vectors (eigenvectors) only get stretched, never redirected. We then apply this fact to the variance-covariance matrix itself to distill many correlated variables down to the handful of dimensions that actually drive their variation (principal component analysis)."];
 links.forEach((a,i)=>a.onclick=e=>{e.preventDefault();links.forEach(x=>x.removeAttribute('aria-current'));a.setAttribute('aria-current','location');document.querySelector('article h1').textContent=a.textContent;document.querySelector('em').textContent=excerpts[i]});
 links[0].click();
-document.querySelector('#themeToggle').onclick=function(){let dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';this.textContent=dark?'🌙':'☀️';this.setAttribute('aria-pressed',dark);this.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')}
 </script>
