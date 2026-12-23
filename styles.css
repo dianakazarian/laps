@@ -143,6 +143,10 @@ a:focus-visible {
   font-weight: 600;
 }
 
+#content h2 {
+  font-weight: 500;
+}
+
 #content p,
 #content blockquote,
 #content pre {
