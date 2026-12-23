@@ -139,7 +139,9 @@ function sectionMarkup(note, index, body) {
 async function loadNote(note, index) {
   try {
     const notePath = note.file.split("/").map(encodeURIComponent).join("/");
-    const response = await fetch(`notes/${notePath}`);
+    const response = await fetch(`notes/${notePath}`, {
+      cache: "no-cache"
+    });
     if (!response.ok) {
       return sectionMarkup(
         note,
