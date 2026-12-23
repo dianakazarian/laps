@@ -10,7 +10,7 @@ _Overview: We introduce vectors and matrices as the raw material of (political s
 Many questions in political science result from a conviction that multiple things are related to one another. A scholar specializing in the USSR, for example, might notice that the countries of the South Caucasus (Armenia, Azerbaijan, and Georgia), have both weak economies and weak democracies, while the countries of the Baltics (Estonia, Latvia, and Lithuania), have strong(er) economies and strong(er) democracies. He has arrived at one of the classic questions in comparative politics: Why does sustained economic growth seem to increase the likelihood of democratization?
 
 
-But, this scholar notes, the Baltics and the South Caucasus also differ in a third way: proximity to the West. The Baltics were fast-tracked into EU accession; the South Caucasus states largely were not. So is economic growth really driving democratization, or are both being pulled along by a country's relationship with the West? At this point, the scholar may start collecting some preliminary data.
+But, this scholar notes, the Baltics and the South Caucasus also differ in a third way: proximity to the West. Following the collapse of the Soviet Union, the Baltics were fast-tracked into the European Union, while the South Caucasus states were not. Suddenly it's not so clear whether economic growth is truly driving democratization, or whether both economic growth and democratization are both being jointly driven by a country's relationship with the West? With all these interesting considerations floating around in his mind, the scholar may start collecting some preliminary data.
 
 <table>
 <thead>
