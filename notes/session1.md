@@ -46,15 +46,13 @@ A =
 
 $$
 
-You will notice that $A$ contains exactly the numbers from the table above. Once we've stripped away the country names and the region labels, what remains is a rectangular grid of numbers, one row per country, one column per variable. This grid is called a **matrix**. It didn't require any new mathematics to produce; it was sitting inside the table the whole time! Indeed, all datasets in a tabular format are matrices.
+You will notice that $A$ contains exactly the numbers from the table above. Once we have hidden the country names and the region labels, what remains is a rectangular grid of numbers that we call a **matrix**. Indeed, all datasets in a tabular format are matrices.
 
-This turns out to matter a great deal. The scholar's three questions about the world are actually questions about this  matrix $A$. In particular: how do the *columns* of $A$ relate to one another? Does the growth column move together with the democracy column? And does that relationship survive once the EU integration column is accounted for? In order to obtain precise quantitative answers to questions like these, we need to be able to isolate a single column, combine columns together, and compare one column's movement against another's. A single column of a matrix, on its own, is exactly what we will soon call a **vector**.
-
-So the plan for the next four sessions is this: before we can answer *why* growth and democracy move together, or *whether* EU integration explains it away, we need a working vocabulary for objects like $A$ and its columns. Vectors and matrices are the two fundamental objects of linear algebra. Once we know how to manipulate them, combine them, and eventually solve for unknowns using them, we will be able to answer precisely how much weight each column deserves in explaining the last one.
+The three questions that the scholar posed above are actually questions about this matrix $A$. In particular: how do the *columns* of $A$ relate to one another? Does the growth column move in conjunction with the democracy column? And how does that relationship change once we account for the EU integration column? In order to obtain precise answers to questions like these, we need to be able to isolate a single column, combine columns together, and compare one column's movement against another's. A single column (or row) of a matrix is indeed what is known as a **vector**.
 
 ## Vectors
 
-Recall the matrix $A$ from before: six countries, three columns of numbers. Take just one column on its own, say the GDP growth column:
+Suppose we would like to consider a single column of the matrix $A$, and suppose further that our column of interest happens to be the GDP growth column:
 
 $$
 \mathbf{x} = \begin{bmatrix} 3 \\ 4 \\ 3 \\ 7 \\ 6 \\ 7 \end{bmatrix}
@@ -62,22 +60,16 @@ $$
 
 <div class="callout definition">
 <span class="label"><span class="callout-type">Definition</span>  <span class="callout-title">Vector</span></span>
-A vector is an ordered list of numbers. We write vectors as lowercase bold letters ($\mathbf{x}$) and their individual entries with subscripts ($x_1, x_2, \dots, x_n$). A vector with $n$ entries is said to have <em>dimension</em> $n$, or to live in $\mathbb{R}^n$.
+A vector is an ordered list of numbers. Vectors are often notated as lowercase bold letters (e.g., $\mathbf{x}$) and their individual entries are notated using subscripts ($x_1, x_2, \dots, x_n$). A vector with $n$ entries is said to have <em>dimension</em> $n$, or to live in $\mathbb{R}^n$.
 </div>
-
-The vector $\mathbf{x}$ is simply the GDP growth column, isolated from the rest of the table. This is the first thing worth internalizing about vectors: in political science, a vector is very often just *one variable, across every observation in your dataset*. The democracy score column is a vector. The EU integration column is a vector. Even a single country's full profile (reading across a row instead of down a column) is a vector:
-
-$$
-\mathbf{a}_{\text{Armenia}} = \begin{bmatrix} 3 \\ 2 \\ 3 \end{bmatrix}
-$$
 
 ## Matrices
 
-We have already met $A$: the six-country, three-variable table from the introduction. Now, more precisely:
+We have already introduced a matrix, in the form of $A$, which was the six-country, three-variable table from the introduction. Now, more precisely:
 
 <div class="callout definition">
 <span class="label"><span class="callout-type">Definition</span> <span class="callout-title">Matrix</span></span>
-A matrix is a rectangular array of numbers, arranged in rows and columns. We write matrices as uppercase letters ($A$), and refer to the size of a matrix as $m \times n$, meaning $m$ rows and $n$ columns. The entry in row $i$, column $j$ is written $a_{ij}$.
+A matrix is a rectangular array of numbers, arranged in rows and columns. Matrices are notated as uppercase letters ($A$). The dimensions of a matrix are written as $m \times n$, which means $m$ rows and $n$ columns. The entry in row $i$, column $j$ is written $a_{ij}$.
 </div>
 
 $$
@@ -92,7 +84,7 @@ A =
 \end{bmatrix}
 $$
 
-$A$ is $6 \times 3$: six rows (one per country), three columns (one per variable). The entry $a_{42} = 9$ is the value in row 4, column 2 (Estonia's EU integration score).
+$A$, for example, is $6 \times 3$: six rows (one for each country), three columns (one for each variable). The entry $a_{42} = 9$, for example, is the value in row 4, column 2 (the EU integration score for Estonia).
 
 <div class="callout remark">
 <span class="label"><span class="callout-type">Remark</span></span>
