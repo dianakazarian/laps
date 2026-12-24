@@ -232,7 +232,7 @@ $$
 $$
 \cos\theta = \frac{183}{(12.96)(14.35)} \approx 0.984
 $$
-Taking the inverse cosine, we find that this corresponds to an angle of about $10^\circ$, meaning the two vectors point in nearly the same direction. Recall earlier when we discussed the notion of two columns "moving in conjunction." This is exactly what we were referring to then: as vectors in 3-dimensional space, growth and democracy essentially trace out the same physical shape for the six countries in the dataset.
+Taking the inverse cosine, we find that this corresponds to an angle of about $10^\circ$, meaning the two vectors point in nearly the same direction. Recall earlier when we discussed the notion of two columns "moving in conjunction." This is exactly what we were referring to then: as vectors in space, growth and democracy essentially trace out the same physical shape for the six countries in the dataset.
 </div>
 
 
@@ -335,7 +335,6 @@ The transpose reverses order when applied to a product: for compatible matrices 
 $$
 (AB)^\top = B^\top A^\top
 $$
-Notice the swap: it's not $A^\top B^\top$. This will matter later whenever we need to transpose an expression built out of several matrices multiplied together (for instance, unpacking something like $(MW)^\top$ requires transposing $W$ and $M$ individually, and reversing their order).
 </div>
 
 <div class="callout example">
@@ -349,7 +348,7 @@ $M$ is $3\times 2$; $M^\top$ is $2\times 3$.
 
 ## Special Classes of Matrices
 
-Certain matrices come up often enough, and behave predictably enough, that they are worth naming individually.
+Certain types of matrices come up often enough that they are worth naming individually.
 
 <div class="callout definition">
 <span class="label"><span class="callout-type">Definition</span> <span class="callout-title">Identity Matrix</span></span>
@@ -362,7 +361,7 @@ I = \begin{bmatrix}
 0 & 0 & \cdots & 1
 \end{bmatrix}
 $$
-$I$ satisfies $IM = M$ and $MI = M$ for any compatible matrix $M$. It plays the same role among matrices that the number $1$ plays among ordinary numbers.
+$I$ satisfies $IM = M$ and $MI = M$ for any compatible matrix $M$. It can be thought of as the matrix equivalent of the number $1$.
 </div>
 
 <div class="callout definition">
@@ -372,7 +371,7 @@ The matrix with every entry equal to $0$, denoted $\mathbf{0}$. It satisfies $M 
 
 <div class="callout definition">
 <span class="label"><span class="callout-type">Definition</span> <span class="callout-title">Square Matrix</span></span>
-A matrix is square if it has the same number of rows as columns ($m = n$). Many of the operations later in this course (e.g., inverses, determinants) are only defined for square matrices.
+A matrix is square if it has the same number of rows as columns ($m = n$). Many of the operations we will look at later in this course (e.g., inverses, determinants) are only defined for square matrices.
 </div>
 
 <div class="callout definition">
@@ -394,11 +393,10 @@ Equivalently, $D_{ij} = 0$ whenever $i \neq j$. Multiplying a vector by a diagon
 A square matrix $S$ satisfying $S^\top = S$. Its entries are mirrored across the main diagonal, $S_{ij} = S_{ji}$ for every $i,j$.
 </div>
 
-<div class="callout example">
-<span class="label"><span class="callout-type">Example</span></span>
+<div class="callout remark">
+<span class="label"><span class="callout-type"></span></span>
 For any matrix $M$ (square or not), $M^\top M$ is always symmetric:
 $$
 (M^\top M)^\top = M^\top (M^{\top})^{\top} = M^\top M
 $$
-This will matter directly once we start combining transposes with matrix multiplication later in the course.
 </div>
