@@ -203,7 +203,7 @@ The dot product, then, tells us how aligned two vectors are. In particular, a $\
 
 <div class="callout remark">
 <span class="label"><span class="callout-type">Remark</span></span>
-The above description may sound familiar is not a coincidence, and not unrelated to statistics you may already know: $\cos\theta$ between two variables' columns, once each column has been centered (its mean subtracted off), is exactly the Pearson correlation coefficient.
+The above description may sound familiar; if we were to calculate the value of $\cos\theta$ between two variables' columns, once each column has been centered, we could obtain exactly the Pearson correlation coefficient.
 </div>
 
 <div class="callout definition">
