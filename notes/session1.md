@@ -238,9 +238,9 @@ Taking the inverse cosine, we find that this corresponds to an angle of about $1
 
 ## Matrix-Vector Multiplication
 
-Example 1.4 computed a weighted composite score for Georgia alone. But our scholar has six countries, not just one, and recomputing that dot product by hand, country by country, is exactly the kind of repetition vectors and matrices exist to eliminate.
+In Example 1.4, we computed a weighted composite score for Georgia alone. Of course, our scholar has six countries, not just one. Recomputing that dot product by hand for each country seems unnecessarily tedious. Indeed, this is where matrices can come into play.
 
-Collect the growth and EU integration columns side by side into a $6 \times 2$ matrix:
+We collect the growth and EU integration columns side by side into a $6 \times 2$ matrix:
 
 $$
 M = 
@@ -254,7 +254,7 @@ M =
 \end{bmatrix}
 $$
 
-Each row of $M$ is one country's (growth, integration) pair: the same pair Example 1.4 dotted with $\mathbf{w} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}$ for Georgia alone. Matrix-vector multiplication is what happens when you do that same dot product against *every row at once*.
+Each row of $M$ is a given country's (growth, integration) pair. Matrix-vector multiplication allows us to multiply each country's pair against the weight vector at the same time.
 
 <div class="callout definition">
 <span class="label"><span class="callout-type">Definition</span>  <span class="callout-title">Matrix-Vector Multiplication</span></span>
@@ -262,7 +262,7 @@ For an $m \times n$ matrix $M$ and an $n \times 1$ vector $\mathbf{w}$, the prod
 $$
 (M\mathbf{w})_i = \sum_{j=1}^n M_{ij}w_j
 $$
-This is only defined when the number of columns in $M$ matches the number of entries in $\mathbf{w}$ — each row needs a matching weight to dot against.
+Note that this is defined only when the number of columns in $M$ matches the number of entries in $\mathbf{w}$.
 </div>
 
 <div class="callout example">
@@ -290,14 +290,14 @@ M\mathbf{w} =
 =
 \begin{bmatrix} 8 \\ 9 \\ 9 \\ 23 \\ 20 \\ 22 \end{bmatrix}
 $$
-Notice the third entry, 9 (Georgia's composite score) matches Example 1.4 exactly. Nothing new was computed; six dot products that we'd otherwise have written out separately were performed in one line, against the same weight vector $\mathbf{w}$.
+Notice the third entry, 9 (Georgia's composite score) matches our solution to Example 1.4. Here, the six dot products that we otherwise would have computed and written out separately have been performed in one line.
 </div>
 
 ## Matrix-Matrix Multiplication
 
-Matrix-vector multiplication ($M\mathbf{w}$) applies one weight vector to every row of $M$ at once. A natural next question: what if we wanted to try *several* weight vectors simultaneously—for example, one composite index that weights growth twice as heavily as integration, and a second index that weights them equally?
+A natural next question: what if we wanted to try *several* weight vectors simultaneously: for example, one composite index that weights growth twice as heavily as integration, and a second index that weights them equally?
 
-Instead of computing $M\mathbf{w}_1$ and $M\mathbf{w}_2$ separately, stack the two weight vectors side by side as columns of a matrix $W$, and apply both at once.
+Instead of computing $M\mathbf{w}_1$ and $M\mathbf{w}_2$ separately, we can stack the two weight vectors side by side as columns of a matrix $W$, and apply weighting schemes simultaneously.
 
 <div class="callout definition">
 <span class="label"><span class="callout-type">Definition</span> <span class="callout-title">Matrix-Matrix Multiplication</span></span>
@@ -305,16 +305,15 @@ For an $m \times n$ matrix $M$ and an $n \times p$ matrix $W$, the product $MW$ 
 $$
 (MW)_{ik} = \sum_{j=1}^n M_{ij}W_{jk}
 $$
-Each column of $MW$ is exactly what matrix-vector multiplication would have produced using that column of $W$ alone. Multiplying by a matrix is nothing more than multiplying by several vectors, side by side, at once.
 </div>
 
 <div class="callout example">
 <span class="label"><span class="callout-type">Example</span> <span class="callout-title">Two Composite Indices, At Once</span></span>
-Take $M$ (growth and integration, from before) and let $W$'s two columns be the two weighting schemes:
+Take $M$ (growth and integration, from before) and let $W$'s two columns be the two weighting schemes we proposed above:
 $$
 W = \begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}
 $$
-(column 1: weight growth twice integration; column 2: weight them equally.) Then
+(column 1: weight growth twice integration; column 2: weight them equally.) Then, we get:
 $$
 MW = \begin{bmatrix} 3 & 2 \\ 4 & 1 \\ 3 & 3 \\ 7 & 9 \\ 6 & 8 \\ 7 & 8 \end{bmatrix}\begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix} = \begin{bmatrix} 8 & 5 \\ 9 & 5 \\ 9 & 6 \\ 23 & 16 \\ 20 & 14 \\ 22 & 15 \end{bmatrix}
 $$
