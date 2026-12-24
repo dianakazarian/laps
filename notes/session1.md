@@ -208,12 +208,7 @@ The above description may sound familiar; if we were to calculate the value of $
 
 <div class="callout definition">
 <span class="label"><span class="callout-type">Definition</span> <span class="callout-title">Orthogonal Vectors</span></span>
-Two vectors $\mathbf{u}$ and $\mathbf{v}$ are <strong>orthogonal</strong> (perpendicular) exactly when $\mathbf{u}\cdot\mathbf{v}=0$.
-</div>
-
-<div class="callout remark">
-<span class="label"><span class="callout-type">Remark</span></span>
-This follows directly from $\mathbf{u}\cdot\mathbf{v}=\|\mathbf{u}\|\|\mathbf{v}\|\cos\theta$ above: as long as neither vector is the zero vector, this product is zero exactly when $\cos\theta=0$, which happens exactly when $\theta=90°$. So "dot product equals zero" and "the vectors meet at a right angle" are indeed equivalent.
+Two vectors $\mathbf{u}$ and $\mathbf{v}$ are <strong>orthogonal</strong> (perpendicular) when $\mathbf{u}\cdot\mathbf{v}=0$.
 </div>
 
 
@@ -237,7 +232,7 @@ $$
 $$
 \cos\theta = \frac{183}{(12.96)(14.35)} \approx 0.984
 $$
-We take the inverse cosine to see that this corresponds to an angle of about $10^\circ$, meaning the two vectors point in nearly the same direction. Geometrically, this is what it looks like for two variables to move together: as columns of numbers, growth and democracy trace out almost the same shape across the six countries.
+Taking the inverse cosine, we find that this corresponds to an angle of about $10^\circ$, meaning the two vectors point in nearly the same direction. Recall earlier when we discussed the notion of two columns "moving in conjunction." This is exactly what we were referring to then: as vectors in 3-dimensional space, growth and democracy essentially trace out the same physical shape for the six countries in the dataset.
 </div>
 
 
