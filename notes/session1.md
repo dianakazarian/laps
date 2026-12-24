@@ -48,11 +48,11 @@ $$
 
 You will notice that $A$ contains exactly the numbers from the table above. Once we have hidden the country names and the region labels, what remains is a rectangular grid of numbers that we call a **matrix**. Indeed, all datasets in a tabular format are matrices.
 
-The three questions that the scholar posed above are actually questions about this matrix $A$. In particular: how do the *columns* of $A$ relate to one another? Does the growth column move in conjunction with the democracy column? And how does that relationship change once we account for the EU integration column? In order to obtain precise answers to questions like these, we need to be able to isolate a single column, combine columns together, and compare one column's movement against another's. A single column (or row) of a matrix is indeed what is known as a **vector**.
+The three questions that the scholar posed above are fundamentally questions about this matrix $A$. In particular: how do the *columns* of $A$ relate to one another? Does the growth column move in conjunction with the democracy column? And (how) does that relationship change once we account for the EU integration column? In order to obtain precise answers to questions like these, we need to be able to isolate a single column, combine columns together, and compare one column's movement against another's. A single column (or row) of a matrix is indeed what is known as a **vector**.
 
 ## Vectors
 
-Suppose we would like to consider a single column of the matrix $A$, and suppose further that our column of interest happens to be the GDP growth column:
+Suppose we would like to consider a single column of the matrix $A$, perhaps the GDP growth column. We can assign that column a name as follows:
 
 $$
 \mathbf{x} = \begin{bmatrix} 3 \\ 4 \\ 3 \\ 7 \\ 6 \\ 7 \end{bmatrix}
@@ -65,7 +65,7 @@ A vector is an ordered list of numbers. Vectors are often notated as lowercase b
 
 ## Matrices
 
-We have already introduced a matrix, in the form of $A$, which was the six-country, three-variable table from the introduction. Now, more precisely:
+We have already encountered a matrix in the form of $A$, which was the six-country, three-variable table from the introduction. Now, more precisely:
 
 <div class="callout definition">
 <span class="label"><span class="callout-type">Definition</span> <span class="callout-title">Matrix</span></span>
@@ -88,12 +88,12 @@ $A$, for example, is $6 \times 3$: six rows (one for each country), three column
 
 <div class="callout remark">
 <span class="label"><span class="callout-type">Remark</span></span>
-A matrix is a collection of vectors, side by side. $A$'s three columns are three vectors in $\mathbb{R}^6$; $A$'s six rows are six vectors in $\mathbb{R}^3$. A vector, in fact, is just a matrix with only one column ($n=1$), which is why it's common to see a vector written as an $n \times 1$ matrix.
+Notice that a matrix is nothing more than a collection of vectors. $A$'s three columns are three vectors in $\mathbb{R}^6$; $A$'s six rows are six vectors in $\mathbb{R}^3$. A vector, in fact, is just a matrix with only one column ($n=1$). For this reason, a vector written can also be written as an $n \times 1$ matrix.
 </div>
 
 ## Vector Operations: Addition and Scalar Multiplication
 
-Two vectors of the same dimension can be added, entry by entry.
+Two vectors of the same dimension can be added entry by entry.
 
 <div class="callout definition">
 <span class="label"><span class="callout-type">Definition</span> <span class="callout-title">Vector Addition</span></span>
@@ -118,7 +118,7 @@ $$
 $$
 \implies \mathbf{x}_1 + \mathbf{x}_2 = \begin{bmatrix} 5 \\ 5 \\ 6 \\ 16 \\ 14 \\ 15 \end{bmatrix}
 $$
-This is a real (if crude) composite score: each country's growth and integration values summed together. Whether that sum is a *meaningful* quantity is a modeling question, not a mathematical one; the operation itself is unambiguous.
+This is a real (if crude) composite score: each country's growth and integration values summed together. Whether that sum is a *meaningful* quantity is more of a modeling question, not a mathematical one; in any case, the operation is unambiguous.
 </div>
 </div>
 </details>
@@ -127,7 +127,7 @@ A vector can also be rescaled by an ordinary number.
 
 <div class="callout definition">
 <span class="label"><span class="callout-type">Definition</span> <span class="callout-title">Scalar Multiplication</span></span>
-For a number $c$ (called a <em>scalar</em> to distinguish it from a vector) and a vector $\mathbf{v}$,
+For a number $c$ and a vector $\mathbf{v}$,
 $$
 c\mathbf{v} = \begin{bmatrix} cv_1 \\ \vdots \\ cv_n \end{bmatrix}
 $$
@@ -135,7 +135,7 @@ $$
 
 <div class="callout example">
 <span class="label"><span class="callout-type">Example</span> Scalar Multiplication</span>
-If the democracy score were instead reported on a 0–20 scale rather than 0–10, every entry would simply double: $2\mathbf{y}$, where $\mathbf{y}$ is the original democracy score column. Rescaling a variable (e.g., converting units, standardizing, normalizing to a 0–1 range) is scalar multiplication. We could also combine this with addition, to shift the values as well as stretch them. Once again, this is more a modeling question than a mathematical one.
+If the democracy score were instead reported on a 0–20 scale rather than 0–10, every entry would simply double: $2\mathbf{y}$, where $\mathbf{y}$ is the original democracy score column. Rescaling a variable (e.g., converting units, standardizing, normalizing to a 0–1 range) is scalar multiplication.
 </div>
 
 ## The Dot Product
@@ -162,20 +162,20 @@ $$
 $$
 \mathbf{x}_1 \cdot \mathbf{x}_2 = (3)(2) + (4)(1) + (3)(3) + (7)(9) + (6)(8) + (7)(8) = 6+4+9+63+48+56 = 186
 $$
-On its own, 186 isn't a quantity with an obvious substantive meaning—but hold that thought! The dot product's real use is not computing one number in isolation, but what happens when one of the two vectors is a set of *weights*. This will make sense soon.
+On its own, 186 isn't a quantity with an obvious substantive meaning—but hold that thought! The dot product will come in handy momentarily, when one of the two vectors is a set of weights.
 </div>
 <div class="callout example">
 <span class="label"><span class="callout-type">Example</span> <span class="callout-title">A Single Country's Weighted Score</span></span>
-Suppose we want to combine a country's growth and EU integration into one composite index, giving growth twice the weight of integration. Write that choice as a weight vector, $\mathbf{w} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}$. For Georgia, whose growth and integration values are $\begin{bmatrix} 3 \\ 3 \end{bmatrix}$:
+Suppose we are interested in creating a general index that captures a country's Western alignment. For whatever reason, we have concluded that such an index must combine a country's growth and EU integration, and in particular, that the former must have twice the weight of the latter. We can write that choice of weights as a vector, $\mathbf{w} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}$. For Georgia, whose growth and integration values are $\begin{bmatrix} 3 \\ 3 \end{bmatrix}$, we get:
 $$
 \mathbf{w} \cdot \begin{bmatrix} 3 \\ 3 \end{bmatrix} = (2)(3) + (1)(3) = 9
 $$
-Every entry of the data vector got multiplied by its corresponding weight, and the results were summed into a single composite number for Georgia. This is the pattern to hold onto: a dot product between a weight vector and a data vector produces one weighted combination.
+Every entry of the data vector gets multiplied by its corresponding weight, and the results are summed into a single number for Georgia. We will see this pattern over and over again:the multiplication of a weight vector by a data vector.
 </div>
 
 ## Geometric Implications of the Dot Product
 
-Beyond serving as a weighted sum, the dot product also carries information about how two vectors relate to each other in space. To see this, we first need a way to measure a vector's own size.
+Beyond serving as a weighted sum, the dot product also tells us something about how two vectors "relate" to each other in space. In order to see this, we first need a way to measure a vector's own size.
 
 <div class="callout definition">
 <span class="label"><span class="callout-type">Definition</span> <span class="callout-title">Vector Norm (Length)</span></span>
@@ -183,7 +183,7 @@ The norm (or length) of a vector $\mathbf{v}$ is
 $$
 \|\mathbf{v}\| = \sqrt{\mathbf{v} \cdot \mathbf{v}} = \sqrt{v_1^2 + v_2^2 + \cdots + v_n^2}
 $$
-This is simply the dot product of a vector with itself (square-rooted). It is a direct generalization of the Pythagorean theorem to $n$ dimensions.
+Notice that this is simply the square root of a vector dotted with itself. Notice also that this is a generalization of the Pythagorean theorem to $n$ dimensions.
 </div>
 
 <div class="callout definition">
@@ -199,11 +199,11 @@ $$
 </div>
 
 
-This is what the dot product is really measuring: not just a weighted sum, but how aligned two vectors are. $\cos\theta$ close to $1$ means the vectors point in nearly the same direction; close to $0$ means they're roughly perpendicular (unrelated); close to $-1$ means they point in nearly opposite directions.
+The dot product, then, tells us how aligned two vectors are. In particular, a $\cos\theta$ value close to $1$ means that the vectors point in roughly the same direction; close to $0$ means they're roughly perpendicular (unrelated); close to $-1$ means they point in nearly opposite directions.
 
 <div class="callout remark">
 <span class="label"><span class="callout-type">Remark</span></span>
-This is not a coincidence, and not unrelated to statistics you may already know: $\cos\theta$ between two variables' columns, once each column has been centered (its mean subtracted off), is exactly the Pearson correlation coefficient.
+The above description may sound familiar is not a coincidence, and not unrelated to statistics you may already know: $\cos\theta$ between two variables' columns, once each column has been centered (its mean subtracted off), is exactly the Pearson correlation coefficient.
 </div>
 
 <div class="callout definition">
